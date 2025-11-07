@@ -112,6 +112,7 @@ void UFlyToPoint::TickTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory,
                     Tree->bIsOnFire = false;
                     Tree->bHasDroneAssigned = false;
                     Tree->ReleaseClaim();
+                    Drone->Timeout=5;
                     //OwnerComp.GetBlackboardComponent()->SetValueAsObject("TreeActor", Tree);
                 }
             }

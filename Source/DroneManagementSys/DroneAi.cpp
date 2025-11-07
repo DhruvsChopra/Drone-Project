@@ -29,6 +29,8 @@ void ADroneAi::BeginPlay()
 	Super::BeginPlay();
     GetCharacterMovement()->SetMovementMode(MOVE_Flying);
 
+
+    Start = GetActorLocation();
     if (RowId == -1) {
         auto* DB = GetGameInstance()->GetSubsystem<UDatabaseSubsystem>();
         if (DB) {

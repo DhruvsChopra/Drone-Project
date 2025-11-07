@@ -9,20 +9,32 @@
 bool UCheckStorage::CalculateRawConditionValue(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) const {
 
 
-	const AAIController* AICon = OwnerComp.GetAIOwner();
+	 AAIController* AICon = OwnerComp.GetAIOwner();
 	if (!AICon) return false;
 
-	const APawn* AIPawn = AICon->GetPawn();
+	 APawn* AIPawn = AICon->GetPawn();
 	if (!AIPawn) return false;
 
-	const ADroneAi* Drone = Cast<ADroneAi>(AIPawn);
+	 ADroneAi* Drone = Cast<ADroneAi>(AIPawn);
 	if (!Drone) return false;
 
-	if (Drone->Storage > 0) {
-		return true;
+	if (Timout) {
+		if (Drone->Timeout <= 0) {
+			return true;
+		}
+		else {
+			Drone->Timeout--;
+			return false;
+		}
 	}
 	else {
-		return false;
+		if (Drone->Storage > 0) {
+			return true;
+		}
+		else {
+			return false;
+		}
+
 	}
 }
 

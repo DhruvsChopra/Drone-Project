@@ -16,6 +16,9 @@ class DRONEMANAGEMENTSYS_API UCheckStorage : public UBTDecorator
 	
 	virtual bool CalculateRawConditionValue(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) const override;
 
+
+	UPROPERTY(EditAnywhere)
+	bool Timout = false;
 	
 	
 };

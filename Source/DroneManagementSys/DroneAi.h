@@ -29,6 +29,12 @@ public:
 	UPROPERTY(EditAnywhere)
 	int Storage = 4;
 
+
+	UPROPERTY(EditAnywhere)
+	int Timeout = 5;
+
+	FVector Start;
+
 	UPROPERTY(VisibleAnywhere)
 	int64 RowId = -1;
 
